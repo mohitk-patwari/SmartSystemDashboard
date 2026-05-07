@@ -1,0 +1,8 @@
+System Summary Report
+=======================
+Average CPU Usage: 0.41%
+Peak CPU Usage: 1.00%
+Average Memory Usage: 16.35%
+Peak Memory Usage: 17.50%
+Average Disk Usage: 0.60%
+Peak Disk Usage: 0.60%
