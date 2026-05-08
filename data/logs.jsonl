@@ -1,0 +1,5 @@
+{"timestamp": "2026-05-07 21:56:21", "cpu_usage": 24.9, "memory_usage": 79.5, "disk_usage": 78.5, "bytes_sent": 141258429, "bytes_received": 472019740}
+{"timestamp": "2026-05-07 21:56:27", "cpu_usage": 27.4, "memory_usage": 80.3, "disk_usage": 78.5, "bytes_sent": 141336816, "bytes_received": 472199921}
+{"timestamp": "2026-05-07 21:56:33", "cpu_usage": 10.1, "memory_usage": 79.9, "disk_usage": 78.5, "bytes_sent": 141356282, "bytes_received": 472210467}
+{"timestamp": "2026-05-07 21:56:40", "cpu_usage": 8.1, "memory_usage": 78.9, "disk_usage": 78.5, "bytes_sent": 141360090, "bytes_received": 472211286}
+{"timestamp": "2026-05-07 21:56:46", "cpu_usage": 16.3, "memory_usage": 79.0, "disk_usage": 78.5, "bytes_sent": 141361261, "bytes_received": 472212337}

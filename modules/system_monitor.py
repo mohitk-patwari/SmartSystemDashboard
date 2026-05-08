@@ -1,4 +1,5 @@
 import datetime
+import os
 import psutil
 
 
@@ -29,7 +30,7 @@ def get_memory_usage():
 
 def get_disk_usage():
     try:
-        disk = psutil.disk_usage("/")
+        disk = psutil.disk_usage(os.path.abspath(os.sep))
         return {
             "total": disk.total,
             "used": disk.used,

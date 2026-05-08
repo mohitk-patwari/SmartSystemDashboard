@@ -1,13 +1,8 @@
-import time
 from colorama import Fore, Style, init
-
-from modules.alerts import check_alerts
-from modules.graphs import plot_cpu_graph, plot_disk_graph, plot_memory_graph
-from modules.logger import initialize_log_file, save_log
-from modules.process_monitor import get_top_processes
-from modules.report_generator import generate_summary_report
-from modules.system_monitor import get_complete_system_stats
-from modules.utils import clear_terminal, format_bytes, print_dashboard_header
+from modules.logger import initialize_log_file
+from modules.utils import format_bytes, print_dashboard_header
+import shutil
+import subprocess
 
 
 def format_usage(value):
@@ -63,25 +58,15 @@ def display_dashboard(stats, alerts, processes):
 
 def run_dashboard():
     initialize_log_file()
-    while True:
-        try:
-            clear_terminal()
-            stats = get_complete_system_stats()
-            save_log(stats)
-            alerts = check_alerts(stats)
-            processes = get_top_processes()
-            generate_summary_report()
-            plot_cpu_graph()
-            plot_memory_graph()
-            plot_disk_graph()
-            display_dashboard(stats, alerts, processes)
-            time.sleep(2)
-        except KeyboardInterrupt:
-            print(f"\n{Fore.CYAN}Dashboard stopped by user.{Style.RESET_ALL}")
-            break
-        except Exception as error:
-            print(f"{Fore.RED}Unexpected error: {error}{Style.RESET_ALL}")
-            time.sleep(2)
+    st_exe = shutil.which("streamlit")
+    if not st_exe:
+        print("Streamlit is not installed. Install requirements and run: streamlit run gui/dashboard.py")
+        return
+    # attempt to launch streamlit app
+    try:
+        subprocess.run([st_exe, "run", "gui/dashboard.py"], check=False)
+    except Exception as e:
+        print(f"Unable to launch Streamlit: {e}")
 
 
 if __name__ == "__main__":

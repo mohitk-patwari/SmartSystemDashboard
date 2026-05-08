@@ -11,7 +11,7 @@ Smart System Health Dashboard
 - Smart alert system for high resource usage
 - Persistent CSV logging for historical analysis
 - Graph generation for CPU, memory, and disk usage
-- Summary report generation
+- Summary report generation and PDF export
 - Cross-platform support for Ubuntu, WSL, and Windows
 
 ## Technologies Used
@@ -21,6 +21,7 @@ Smart System Health Dashboard
 - matplotlib
 - pandas
 - colorama
+- plyer (optional, for desktop notifications)
 
 ## Installation Steps
 
@@ -70,19 +71,23 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Note: This project uses the system beep for alert sounds; no external audio playback dependencies are required.
+
 ### Run Project
 
 ```bash
 python3 main.py
 ```
 
-## How to Run
+## How to Run (Web UI - Streamlit)
 
-Make sure you are in the `SmartSystemDashboard` directory and run:
+This project uses Streamlit for the UI. After installing dependencies, run:
 
 ```bash
-python3 main.py
+streamlit run gui/dashboard.py
 ```
+
+Alternatively, you can run `python main.py` which will attempt to launch Streamlit if it's available in PATH.
 
 ## Project Structure
 
@@ -95,6 +100,9 @@ SmartSystemDashboard/
 ├── data/
 │   ├── logs.csv
 │   └── reports/
+├── gui/
+│   ├── dashboard.py
+│   └── widgets.py
 ├── modules/
 │   ├── __init__.py
 │   ├── system_monitor.py
@@ -104,7 +112,8 @@ SmartSystemDashboard/
 │   ├── graphs.py
 │   ├── report_generator.py
 │   └── utils.py
-└── assets/
+└── scripts/
+	└── demo.py
 ```
 
 ## Screenshots Section Placeholder

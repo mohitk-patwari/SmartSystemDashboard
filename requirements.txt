@@ -2,3 +2,5 @@ psutil
 matplotlib
 pandas
 colorama
+streamlit
+plyer

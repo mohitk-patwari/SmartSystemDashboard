@@ -1,26 +1,50 @@
+import getpass
 import psutil
+import time
 
 
-def get_top_processes():
-    processes = []
+def get_top_processes(n: int = 5, sample_interval: float = 0.5):
     try:
-        for process in psutil.process_iter(["pid", "name", "cpu_percent", "memory_percent"]):
+        cpu_count = psutil.cpu_count(logical=True) or 1
+        current_user = getpass.getuser().lower()
+        processes = list(psutil.process_iter(["pid", "name", "memory_percent"]))
+        # Prime CPU sampling
+        for p in processes:
             try:
-                info = process.info
-                name = info.get("name") or "Unknown"
-                cpu_percent = info.get("cpu_percent") or 0.0
-                memory_percent = info.get("memory_percent") or 0.0
-                processes.append(
-                    {
-                        "pid": info.get("pid"),
-                        "name": name,
-                        "cpu_percent": float(cpu_percent),
-                        "memory_percent": float(memory_percent),
-                    }
-                )
+                p.cpu_percent(None)
             except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
                 continue
-        processes.sort(key=lambda item: item["memory_percent"], reverse=True)
-        return processes[:5]
+        if sample_interval and sample_interval > 0:
+            time.sleep(sample_interval)
+        procs = []
+        for p in processes:
+            try:
+                info = p.info
+                proc_user = None
+                try:
+                    proc_user = (p.username() or "").lower()
+                except Exception:
+                    proc_user = ""
+                name = (info.get("name") or "unknown").strip()
+                pid = info.get("pid")
+                # Filter out OS/system processes to focus on user apps
+                if pid in (0, 4):
+                    continue
+                if name.lower() in {"system", "system idle process"}:
+                    continue
+                # Filter to processes owned by current user (handles DOMAIN\\user)
+                if proc_user and current_user not in proc_user:
+                    continue
+                cpu_pct = float(p.cpu_percent(None) or 0.0) / cpu_count
+                procs.append({
+                    "pid": pid,
+                    "name": name or "unknown",
+                    "cpu_percent": cpu_pct,
+                    "memory_percent": float(info.get("memory_percent") or 0.0),
+                })
+            except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+                continue
+        procs.sort(key=lambda x: (x["cpu_percent"], x["memory_percent"]), reverse=True)
+        return procs[:n]
     except Exception:
         return []
